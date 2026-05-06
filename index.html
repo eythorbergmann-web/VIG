@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VIG ehf. — Vélasmiðja Ingvars Guðna</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --white: #ffffff;
+      --off: #f4f6f9;
+      --border: #dde2ea;
+      --dim: #7a8494;
+      --dark: #1a2234;
+      --blue: #1e4080;
+      --blue-light: #2a5aad;
+      --blue-pale: #eef2f9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 70px;
+      padding: 0 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      height: 44px;
+      padding: 0 14px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: 2px;
+      border-radius: 4px;
+    }
+
+    .logo-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      color: var(--dim);
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dim);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--blue-light); }
+
+    /* HERO */
+    .hero {
+      padding-top: 70px;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 48px;
+      border-right: 1px solid var(--border);
+    }
+
+    .hero-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(34px, 4vw, 54px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text {
+      font-size: 16px;
+      color: var(--dim);
+      line-height: 1.8;
+      max-width: 440px;
+      margin-bottom: 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-blue {
+      padding: 14px 28px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-blue:hover { background: var(--blue-light); }
+
+    .btn-outline {
+      padding: 14px 28px;
+      border: 1.5px solid var(--border);
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: all 0.2s;
+    }
+
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 52px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stat-num {
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--blue);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 4px;
+    }
+
+    .hero-right {
+      background: var(--off);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+    }
+
+    .hero-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-placeholder .icon { font-size: 56px; opacity: 0.2; }
+    .hero-placeholder p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    /* BLUE STRIP */
+    .strip {
+      background: var(--blue);
+      padding: 14px 0;
+      overflow: hidden;
+    }
+
+    .strip-track {
+      display: flex;
+      gap: 40px;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+    }
+
+    .strip-item {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* PRODUCTS */
+    .products {
+      padding: 80px 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-top {
+      margin-bottom: 40px;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+      transition: box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 4px 20px rgba(30,64,128,0.08);
+      border-color: var(--blue);
+    }
+
+    .product-img {
+      height: 190px;
+      background: var(--off);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-img p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.4;
+    }
+
+    .product-info {
+      padding: 18px 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .product-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    /* CUSTOM */
+    .custom {
+      padding: 80px 48px;
+      background: var(--blue-pale);
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .custom-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .custom-text {
+      font-size: 15px;
+      color: var(--dim);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .custom-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .custom-list li {
+      font-size: 14px;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .custom-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .custom-img {
+      height: 380px;
+      background: linear-gradient(135deg, #dde4f0, #ccd4e8);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .custom-img p {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    /* ABOUT */
+    .about {
+      padding: 80px 48px;
+      background: var(--dark);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-light);
+      margin-bottom: 12px;
+    }
+
+    .about-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .about-text {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.8;
+    }
+
+    .about-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .about-detail {
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .about-detail-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 6px;
+    }
+
+    .about-detail-value {
+      font-size: 14px;
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+
+    .contact-text {
+      font-size: 15px;
+      color: var(--dim);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: var(--off);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+
+    .contact-item-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dim);
+      min-width: 88px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .contact-item-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .form-input, .form-textarea {
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      color: var(--dark);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-input:focus, .form-textarea:focus { border-color: var(--blue); }
+    .form-textarea { height: 110px; }
+
+    .form-submit {
+      padding: 13px;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .form-submit:hover { background: var(--blue-light); }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark);
+      padding: 28px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logo-box {
+      width: 32px; height: 32px;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--white);
+      border-radius: 4px;
+    }
+
+    .footer-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="https://vig.is/wp-content/uploads/2021/07/logo1.png" class="logo-img" alt="VIG logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"/>
+      <div class="logo-fallback" style="display:none;">VIG</div>
+      <div>
+        <div class="logo-text">VIG ehf.</div>
+        <div class="logo-sub">Vélasmiðja Ingvars Guðna</div>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#vorur">Vörur</a></li>
+      <li><a href="#verkefni">Sérverkefni</a></li>
+      <li><a href="#um-okkur">Um okkur</a></li>
+      <li><a href="#samband">Samband</a></li>
+    </ul>
+    <a href="tel:4861810" class="nav-cta">📞 486-1810</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-label">Selfoss, Ísland — Stál og vélsmiðja</p>
+      <h1 class="hero-title">Gæðavörur úr stáli — smíðaðar á Íslandi</h1>
+      <p class="hero-text">VIG er alhliða vélsmiðja sem framleiðir fjölda vandaðra vara og tekst á við sérverkefni af öllum stærðum. Við leggjum áherslu á gæði og þjónustu.</p>
+      <div class="hero-buttons">
+        <a href="#vorur" class="btn-blue">Skoða vörur</a>
+        <a href="#samband" class="btn-outline">Hafa samband</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">30+</div>
+          <div class="stat-label">Ára reynsla</div>
+        </div>
+        <div>
+          <div class="stat-num">100+</div>
+          <div class="stat-label">Vörutegundir</div>
+        </div>
+        <div>
+          <div class="stat-num">ISL</div>
+          <div class="stat-label">Sending um allt land</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-placeholder">
+        <div class="icon">🔩</div>
+        <p>Settu mynd hér</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="strip-track">
+      <span class="strip-item">Girðingar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Hlið</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Stigar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Handrið</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Hestagerði</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Þyngdarklossar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Vegristar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Sérsmíði</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Lamir</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Hlið</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Stigar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Handrið</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Hestagerði</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Þyngdarklossar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Vegristar</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Sérsmíði</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+      <span class="strip-item">Viðgerðir</span>&nbsp;&nbsp;·&nbsp;&nbsp;
+    </div>
+  </div>
+
+  <section class="products" id="vorur">
+    <div class="section-top reveal">
+      <p class="section-label">Vörur okkar</p>
+      <h2 class="section-title">Það sem við framleiðum</h2>
+    </div>
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <div class="product-img"><p>Settu mynd hér</p></div>
+        <div class="product-info">
+          <div class="product-name">Girðingar og hlið</div>
+          <div class="product-desc">Stálgirðingar og hlið fyrir bú, heimili og fyrirtæki</div>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><p>Settu mynd hér</p></div>
+        <div class="product-info">
+          <div class="product-name">Stigar og handrið</div>
+          <div class="product-desc">Sérsniðnir og staðlaðir stigar og handriðskerfi</div>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><p>Settu mynd hér</p></div>
+        <div class="product-info">
+          <div class="product-name">Hestagerði</div>
+          <div class="product-desc">Hesthúsinnréttingar, hringgerði og gjafagrindur</div>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><p>Settu mynd hér</p></div>
+        <div class="product-info">
+          <div class="product-name">Þyngdarklossar</div>
+          <div class="product-desc">Þungir stál- og steypuklossur fyrir iðnaðar- og landbúnaðarnotkun</div>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><p>Settu mynd hér</p></div>
+        <div class="product-info">
+          <div class="product-name">Vegristar og skilti</div>
+          <div class="product-desc">Umferðarskilti, vegristar og öryggisbúnaður</div>
+        </div>
+      </div>
+      <div class="product-card reveal">
+        <div class="product-img"><p>Settu mynd hér</p></div>
+        <div class="product-info">
+          <div class="product-name">Aðrar vörur</div>
+          <div class="product-desc">Lamir, snúrustaurar og margt fleira</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="custom" id="verkefni">
+    <div class="reveal">
+      <p class="section-label">Sérverkefni</p>
+      <h2 class="custom-title">Getum smíðað það sem þú þarft</h2>
+      <p class="custom-text">Ekki allt er til í vörulista. Ef þú þarft eitthvað sérsniðið — við getum gert það. Kyntu okkur hugmyndina þína og við finnum bestu lausnina.</p>
+      <ul class="custom-list">
+        <li>Stálgrindaframleiðsla</li>
+        <li>Felgubreikkanir</li>
+        <li>Suðu- og skurðarþjónusta</li>
+        <li>Rennismíði</li>
+        <li>Viðgerðir og endurnýjun</li>
+      </ul>
+      <a href="#samband" class="btn-blue">Fá tilboð</a>
+    </div>
+    <div class="custom-img reveal">
+      <p>Settu mynd hér</p>
+    </div>
+  </section>
+
+  <section class="about" id="um-okkur">
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="about-label">Um okkur</p>
+        <h2 class="about-title">Íslensk handverk — smíðað til að vara</h2>
+        <p class="about-text">VIG — Vélasmiðja Ingvars Guðna — hefur framleitt gæðastálvörur frá Selfossi í áratugi. Við erum fjölskyldufyrirtæki sem leggur stolt í hverja vöru sem fer út úr verkstæðinu okkar. Vörur okkar eru seldar í gegnum dreifingaraðila um allt land og við vinnum einnig beint með bæjum, fyrirtækjum og einkaaðilum.</p>
+      </div>
+      <div class="about-details reveal">
+        <div class="about-detail">
+          <div class="about-detail-label">Staðsetning</div>
+          <div class="about-detail-value">Tanga, 803 Selfoss</div>
+        </div>
+        <div class="about-detail">
+          <div class="about-detail-label">Sími</div>
+          <div class="about-detail-value">486-1810</div>
+        </div>
+        <div class="about-detail">
+          <div class="about-detail-label">Netfang</div>
+          <div class="about-detail-value">vig@vig.is</div>
+        </div>
+        <div class="about-detail">
+          <div class="about-detail-label">Sending</div>
+          <div class="about-detail-value">Um allt land</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="samband">
+    <div class="reveal">
+      <p class="section-label">Hafa samband</p>
+      <h2 class="contact-title">Láttu okkur vita</h2>
+      <p class="contact-text">Hefurðu áhuga á vörum eða sérverkefni? Fylltu út eyðublaðið og við svörum eins fljótt og við getum.</p>
+      <div class="contact-items">
+        <div class="contact-item">
+          <span class="contact-item-label">Sími</span>
+          <span class="contact-item-value">486-1810</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Netfang</span>
+          <span class="contact-item-value">vig@vig.is</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item-label">Heimilisfang</span>
+          <span class="contact-item-value">Tanga, 803 Selfoss</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Nafn</label>
+          <input type="text" class="form-input" placeholder="Nafn"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Eftirnafn</label>
+          <input type="text" class="form-input" placeholder="Eftirnafn"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Netfang</label>
+        <input type="email" class="form-input" placeholder="Netfang"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Hvað þarftu?</label>
+        <input type="text" class="form-input" placeholder="Vörur / Sérverkefni / Viðgerð / Annað"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Skilaboð</label>
+        <textarea class="form-textarea" placeholder="Segðu okkur meira..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Senda fyrirspurn →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-left">
+      <div class="footer-logo-box">VIG</div>
+      <div class="footer-name">VIG ehf. — Vélasmiðja Ingvars Guðna</div>
+    </div>
+    <p class="footer-copy">© 2025 VIG ehf. · Selfoss, Ísland</p>
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
